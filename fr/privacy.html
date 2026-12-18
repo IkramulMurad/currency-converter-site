@@ -11,13 +11,15 @@
 
 <header>
   <h1>Politique de confidentialité</h1>
-  <p class="meta">Convertisseur Devises + Unités · Dernière mise à jour&nbsp;: 6 novembre 2026</p>
+  <p class="meta">Convertisseur Devises + Unités · Dernière mise à jour&nbsp;: 18 décembre 2026</p>
   <p class="meta"><a href="../privacy.html" lang="en" hreflang="en">English</a> · <span lang="fr-CA">Français</span> · <a href="../es/privacy.html" lang="es" hreflang="es">Español</a></p>
 </header>
 
 <div class="lede">
-  <p><strong>En bref&nbsp;:</strong> il n’y a ni compte, ni connexion, ni analyse d’utilisation, ni publicité et
-  ni suivi. Vos conversions, vos réglages et vos listes restent sur votre appareil. L’application n’envoie des données limitées à notre propre serveur que si vous utilisez les alertes de taux
+  <p><strong>En bref&nbsp;:</strong> il n’y a ni compte, ni connexion, ni publicité, ni suivi.
+  Vos conversions, vos réglages et vos listes restent sur votre appareil. À partir de la version 1.1, l’application envoie
+  des statistiques d’utilisation et des rapports de plantage, sans votre nom, sans les montants que vous convertissez et sans
+  aucun identifiant publicitaire, afin que nous puissions corriger les problèmes et améliorer l’application (section 8b). L’application n’envoie des données limitées à notre propre serveur que si vous utilisez les alertes de taux
   ou achetez Pro, comme il est décrit aux sections 5 et 6. Vous pouvez
   les supprimer dans les Réglages.</p>
 </div>
@@ -32,11 +34,12 @@ Vous pouvez nous joindre à <a href="mailto:currencyconverter26@outlook.com">cur
   <li>Votre nom, votre adresse courriel, votre numéro de téléphone ou votre adresse postale (à moins que vous ne choisissiez de nous écrire par courriel, auquel cas nous recevons votre adresse courriel et ce que vous écrivez)</li>
   <li>Tout compte ou toute connexion — l’application n’en a aucun</li>
   <li>Les renseignements de carte de paiement ou de facturation</li>
-  <li>Votre position. L’application n’utilise pas les services de localisation. Cloudflare, notre hébergeur, traite votre adresse IP pour livrer chaque requête (voir la section 4); nous ne l’utilisons pas pour savoir où vous êtes.</li>
+  <li>Votre position. L’application n’utilise pas les services de localisation. Cloudflare, notre hébergeur, traite votre adresse IP pour livrer chaque requête (voir la section 4); nous ne l’utilisons pas pour savoir où vous êtes. Firebase, notre fournisseur d’analyse, déduit un pays et une ville approximatifs de votre adresse IP pour les statistiques d’utilisation (voir la section 8b); il ne reçoit jamais votre position GPS.</li>
   <li>Les contacts, les photos, la caméra, le microphone ou les données de santé</li>
-  <li>Les identifiants publicitaires (IDFA) ou tout identifiant de suivi entre applications. L’identifiant d’installation aléatoire utilisé pour les alertes de taux et les achats Pro (sections 5 et 6) est créé par l’application, n’est jamais communiqué à qui que ce soit d’autre et n’est pas utilisé à des fins de suivi.</li>
+  <li>Les identifiants publicitaires (IDFA) ou tout identifiant de suivi entre applications. L’identifiant d’installation aléatoire utilisé pour les alertes de taux et les achats Pro (sections 5 et 6) est créé par l’application, n’est jamais communiqué à qui que ce soit d’autre et n’est pas utilisé à des fins de suivi. Les identifiants d’analyse décrits à la section 8b ne sont pas non plus utilisés à des fins de suivi.</li>
 </ul>
-<p>L’application ne contient aucun SDK d’analyse, aucun SDK publicitaire et aucun SDK de rapport de plantage. Comme nous
+<p>L’application ne contient aucun SDK publicitaire et ne lit jamais l’identifiant publicitaire (IDFA). À partir de la version 1.1,
+elle comprend des SDK d’analyse et de rapport de plantage (Google Firebase et Qonversion), décrits à la section 8b. Comme nous
 ne vous suivons pas d’une application ou d’un site Web à l’autre parmi ceux appartenant à d’autres entreprises, l’application n’affiche jamais la
 demande de l’App Tracking Transparency.</p>
 
@@ -154,6 +157,40 @@ d’<a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple</a> ou d
 <p>La fonction de lecture à voix haute utilise les voix intégrées à iOS pour énoncer les résultats. Elle ne fait que
 produire du son. Elle n’écoute pas, n’utilise pas le microphone et n’enregistre rien.</p>
 
+<h2>8b. Analyse d’utilisation, rapports de plantage et analyse des abonnements</h2>
+<p>À partir de la version 1.1, l’application utilise trois services de fournisseurs externes pour comprendre comment elle
+est utilisée et corriger les problèmes&nbsp;: <strong>Firebase Analytics</strong> et <strong>Firebase Crashlytics</strong>
+(Google LLC), ainsi que <strong>Qonversion</strong> (analyse des abonnements). Ils agissent comme nos sous-traitants.</p>
+
+<table>
+  <tr><th>Ce qui est envoyé</th><th>Pourquoi</th></tr>
+  <tr><td>Les écrans que vous ouvrez, les conversions effectuées (seulement les codes de devise ou d’unité, comme USD vers EUR, jamais les montants), les fonctions que vous utilisez (par exemple inverser les devises, ouvrir un graphique ou créer une alerte), les étapes de l’accueil, l’ouverture de l’application à partir du widget, ainsi que l’affichage d’une page d’achat et l’issue d’un achat ou d’une restauration</td><td>Pour comprendre quelles fonctions et quelles offres sont utilisées et améliorer l’application</td></tr>
+  <tr><td>Trois réglages&nbsp;: si vous avez Pro (gratuit, abonnement ou à vie), la langue de l’application et votre devise principale</td><td>Pour comparer l’utilisation de l’application selon l’offre, la langue et la région</td></tr>
+  <tr><td>Un identifiant d’instance aléatoire créé par Firebase et un identifiant d’utilisateur aléatoire créé par Qonversion</td><td>Pour compter les utilisateurs et les sessions sans savoir qui vous êtes</td></tr>
+  <tr><td>Vos transactions App Store (produit, dates, état du renouvellement, de l’essai et du remboursement), que Qonversion lit sur l’appareil au moyen de StoreKit d’Apple</td><td>Pour comprendre les renouvellements, les essais et les annulations d’abonnements. Qonversion ne fait qu’observer; Apple traite toujours chaque achat.</td></tr>
+  <tr><td>Les rapports de plantage&nbsp;: l’endroit où l’application a planté, les étapes juste avant (fil d’Ariane) et l’état de l’appareil, comme le modèle, la version d’iOS, la mémoire et l’espace de stockage libres</td><td>Pour trouver et corriger les plantages</td></tr>
+  <tr><td>Des données de performance, comme le temps de démarrage de l’application</td><td>Pour que l’application reste rapide</td></tr>
+  <tr><td>Un pays et une ville approximatifs, que Firebase déduit de votre adresse IP</td><td>Pour savoir dans quelles régions l’application est utilisée</td></tr>
+</table>
+
+<p><strong>Jamais envoyé&nbsp;:</strong> les montants que vous convertissez, ce que vous saisissez, votre nom, votre adresse
+courriel ou votre compte Apple, votre position précise ou GPS, ni l’identifiant publicitaire (IDFA). Ces données ne sont associées
+qu’aux identifiants aléatoires que Firebase et Qonversion créent pour cette installation (jamais à l’IDFA), et jamais à votre
+nom, à votre adresse courriel ni à votre compte Apple. Nous ne les utilisons ni à des fins de suivi ni à des fins publicitaires,
+ne les combinons pas avec des données d’autres entreprises et ne les vendons pas.</p>
+
+<p><strong>Où elles sont traitées.</strong> Google et Qonversion stockent et traitent ces données sur leurs serveurs aux
+États-Unis et possiblement dans d’autres pays, qui peuvent se trouver à l’extérieur de votre pays. Consultez
+<a href="https://firebase.google.com/support/privacy" rel="noopener">Confidentialité et sécurité dans Firebase</a>,
+la <a href="https://policies.google.com/privacy" rel="noopener">politique de confidentialité de Google</a> et la
+<a href="https://qonversion.io/privacy-policy" rel="noopener">politique de confidentialité de Qonversion</a>.</p>
+
+<p><strong>Durée de conservation.</strong> Firebase Analytics conserve les données au niveau de l’utilisateur pendant la durée
+définie dans notre projet, soit au plus 14 mois; seuls des rapports agrégés subsistent ensuite. Crashlytics conserve les rapports
+de plantage environ 90 jours. Qonversion conserve les données d’abonnement aussi longtemps que nous en avons besoin pour l’analyse
+des abonnements. Supprimer l’application réinitialise l’identifiant d’instance Firebase. Pour nous demander de supprimer des
+données d’analyse, écrivez-nous (section 10).</p>
+
 <h2>9. Enfants</h2>
 <p>L’application est un outil à usage général et ne s’adresse pas aux enfants de moins de 13 ans. Nous ne recueillons pas sciemment
 de renseignements personnels auprès d’enfants.</p>
@@ -161,6 +198,8 @@ de renseignements personnels auprès d’enfants.</p>
 <h2>10. Suppression de vos données et vos droits</h2>
 <p>Les lois sur la protection de la vie privée, comme le RGPD (Europe et Royaume-Uni), la Loi 25 (Québec), la LPRPDE (Canada) et le CCPA (Californie), vous donnent le droit
 d’accéder aux renseignements personnels qu’une entreprise détient à votre sujet, de les corriger, de les exporter ou de les supprimer.</p>
+<p>Les données d’analyse et de plantage (section 8b) ne sont associées qu’à des identifiants aléatoires de cette installation, et non à votre
+nom, à votre adresse courriel ni à votre compte Apple; elles ne peuvent pas être supprimées dans les Réglages. Pour demander leur suppression, ou pour vous y opposer, écrivez-nous (section 13).</p>
 <p>Les données de votre appareil sont sous votre contrôle (voir la section 3). Pour les données de notre serveur, utilisez
 <strong>Réglages → Supprimer les alertes et les données du serveur</strong> (dans la section Alertes de taux). Cela supprime immédiatement vos
 alertes, votre enregistrement de notifications poussées, vos identifiants d’installation et vos liens d’achat de notre serveur, ainsi qu’un enregistrement d’achat
@@ -169,11 +208,11 @@ son identifiant d’installation. La suppression n’empêche pas l’achat d’
 identifiant d’installation la prochaine fois qu’elle vérifie Pro, et le prochain avis d’Apple concernant l’achat, comme un renouvellement, met à jour l’enregistrement d’achat.
 Un enregistrement qu’aucun appareil n’utilise est supprimé 30 jours après l’expiration de l’achat (section 6). Vous pouvez aussi nous écrire à
 <a href="mailto:currencyconverter26@outlook.com">currencyconverter26@outlook.com</a>.</p>
-<p>Nous ne vendons ni ne communiquons de renseignements personnels.</p>
+<p>Nous ne vendons ni ne communiquons de renseignements personnels. Nos fournisseurs d’analyse (section 8b) ne traitent les données que pour notre compte, à titre de sous-traitants.</p>
 
 <h2>11. Si vous êtes dans l’UE, au Royaume-Uni ou en Suisse</h2>
 <p><strong>Qui est responsable.</strong> Jannatul Ferdous Laboni est le responsable du traitement des données personnelles
-décrites aux sections 5 et 6. Coordonnées&nbsp;:
+décrites aux sections 5, 6 et 8b. Coordonnées&nbsp;:
 <a href="mailto:currencyconverter26@outlook.com">currencyconverter26@outlook.com</a>.</p>
 
 <p><strong>Pourquoi nous pouvons les traiter.</strong></p>
@@ -182,10 +221,11 @@ décrites aux sections 5 et 6. Coordonnées&nbsp;:
   <li>Alertes de taux, identifiant d’installation et secret, jeton de notification poussée et paramètres de vos alertes&nbsp;: exécution du service que vous avez demandé (contrat). Nous n’envoyons des notifications que si vous les autorisez dans iOS.</li>
   <li>Vérification et association des achats Pro&nbsp;: contrat, et notre intérêt légitime à prévenir l’usage abusif de la limite d’alertes.</li>
   <li>Prévention des abus (comptes de requêtes par réseau, comptes quotidiens par réseau des alertes de taux gratuites et des nouvelles installations, et comptes quotidiens par installation des changements d’enregistrement de l’appareil et des alertes créées)&nbsp;: notre intérêt légitime à prévenir les abus du service.</li>
+  <li>Analyse d’utilisation, rapports de plantage et analyse des abonnements (section 8b)&nbsp;: notre intérêt légitime à comprendre comment l’application est utilisée, à corriger les plantages et à améliorer l’application. Vous pouvez vous y opposer en tout temps en nous écrivant.</li>
   <li>Données de votre appareil&nbsp;: nous ne les traitons pas.</li>
 </ul>
 
-<p><strong>Durée de conservation.</strong> Comme il est décrit aux sections 5, 6 et 10. Les alertes restent jusqu’à ce que vous les supprimiez (si Pro prend fin, les alertes au-delà de la limite de l’offre gratuite sont mises en pause, puis supprimées 30 jours après la fin de Pro, à moins que vous ne repreniez Pro; votre plus ancienne alerte est conservée), et le jeton de notification
+<p><strong>Durée de conservation.</strong> Comme il est décrit aux sections 5, 6, 8b et 10. Les alertes restent jusqu’à ce que vous les supprimiez (si Pro prend fin, les alertes au-delà de la limite de l’offre gratuite sont mises en pause, puis supprimées 30 jours après la fin de Pro, à moins que vous ne repreniez Pro; votre plus ancienne alerte est conservée), et le jeton de notification
 poussée d’un appareil et ses alertes sont supprimés 60 jours après le dernier enregistrement de l’application pour les notifications. Un enregistrement d’achat est conservé tant qu’il est associé
 à un appareil, et un enregistrement sans lien est supprimé 30 jours après l’expiration de l’achat; l’enregistrement d’un remboursement est conservé.
 Réglages → Supprimer les alertes et les données du serveur supprime immédiatement vos alertes, votre enregistrement de notifications poussées, vos identifiants d’installation
@@ -193,7 +233,10 @@ et vos liens d’achat, sauf l’enregistrement d’un remboursement; les avis d
 
 <p><strong>Transferts hors de votre pays.</strong> Notre serveur fonctionne sur Cloudflare, qui peut traiter des données aux
 États-Unis et dans d’autres pays. Cloudflare s’appuie sur les clauses contractuelles types de l’UE et sur le
-cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework), ainsi que sur ses extensions pour le Royaume-Uni et la Suisse. Apple gère les notifications poussées et les
+cadre de protection des données UE-États-Unis (EU-U.S. Data Privacy Framework), ainsi que sur ses extensions pour le Royaume-Uni et la Suisse. Google (Firebase Analytics et Crashlytics) et
+Qonversion traitent les données d’analyse, de plantage et d’abonnement aux États-Unis et dans d’autres pays (section 8b);
+Google s’appuie sur le cadre de protection des données UE-États-Unis et sur les clauses contractuelles types, et Qonversion
+sur les clauses contractuelles types. Apple gère les notifications poussées et les
 achats selon sa propre politique de confidentialité.</p>
 
 <p><strong>Vos droits.</strong> Vous pouvez nous demander l’accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité,
@@ -207,7 +250,8 @@ ou auprès du Préposé fédéral à la protection des données et à la transpa
 
 <p><strong>Où sont conservées vos données.</strong> Les données décrites aux sections 5 et 6 (identifiant d’installation, jeton de notification poussée, alertes et
 enregistrements d’achat) sont stockées chez Cloudflare, notre hébergeur, et peuvent être traitées à l’extérieur du Québec et du Canada, aux
-États-Unis et dans d’autres pays. Apple gère les notifications poussées et les achats selon sa propre politique de confidentialité.</p>
+États-Unis et dans d’autres pays. Les données d’analyse, de plantage et d’abonnement (section 8b) sont traitées par Google
+(Firebase) et Qonversion, elles aussi à l’extérieur du Québec et du Canada, aux États-Unis et dans d’autres pays. Apple gère les notifications poussées et les achats selon sa propre politique de confidentialité.</p>
 
 <p><strong>Vos droits.</strong> Vous pouvez demander l’accès aux renseignements personnels que nous détenons à votre sujet, leur rectification ou leur suppression,
 ou retirer votre consentement. Vous pouvez supprimer vos données et retirer votre consentement en tout temps avec

@@ -11,13 +11,15 @@
 
 <header>
   <h1>Privacy Policy</h1>
-  <p class="meta">Currency Converter + Units · Last updated 6 November 2026</p>
+  <p class="meta">Currency Converter + Units · Last updated 18 December 2026</p>
   <p class="meta">English · <a href="fr/privacy.html" lang="fr" hreflang="fr">Français</a> · <a href="es/privacy.html" lang="es" hreflang="es">Español</a></p>
 </header>
 
 <div class="lede">
-  <p><strong>Short version:</strong> there is no account, no sign-in, no analytics, no advertising and
-  no tracking. Your conversions, settings and lists stay on your device. Only if you use rate alerts
+  <p><strong>Short version:</strong> there is no account, no sign-in, no advertising and no tracking.
+  Your conversions, settings and lists stay on your device. From version 1.1, the app sends usage
+  statistics and crash reports, without your name, the amounts you convert or any advertising
+  identifier, so we can fix problems and improve the app (section 8b). Only if you use rate alerts
   or buy Pro does the app send limited data to our own server, described in sections 5 and 6. You can
   delete it from Settings.</p>
 </div>
@@ -32,12 +34,13 @@ You can reach us at <a href="mailto:currencyconverter26@outlook.com">currencycon
   <li>Your name, email address, phone number or postal address (unless you choose to email us, in which case we receive your email address and what you write)</li>
   <li>Any account or login — the app has none</li>
   <li>Payment card or billing information</li>
-  <li>Your location. The app does not use location services. Cloudflare, our hosting provider, handles your IP address to deliver each request (see section 4); we do not use it to find where you are.</li>
+  <li>Your location. The app does not use location services. Cloudflare, our hosting provider, handles your IP address to deliver each request (see section 4); we do not use it to find where you are. Firebase, our analytics provider, derives an approximate country and city from your IP address for usage statistics (see section 8b); it never receives your GPS location.</li>
   <li>Contacts, photos, camera, microphone or health data</li>
-  <li>Advertising identifiers (IDFA) or any cross-app tracking identifier. The random install ID used for rate alerts and Pro purchases (sections 5 and 6) is created by the app, is never shared with anyone else and is not used for tracking.</li>
+  <li>Advertising identifiers (IDFA) or any cross-app tracking identifier. The random install ID used for rate alerts and Pro purchases (sections 5 and 6) is created by the app, is never shared with anyone else and is not used for tracking. The analytics identifiers described in section 8b are not used for tracking either.</li>
 </ul>
-<p>The app contains no analytics SDK, no advertising SDK and no crash-reporting SDK. Because we
-do not track you across apps or websites owned by other companies, the app never shows the
+<p>The app contains no advertising SDK and never reads the advertising identifier (IDFA). From version 1.1
+it includes analytics and crash-reporting SDKs (Google Firebase and Qonversion), described in section 8b.
+Because we do not track you across apps or websites owned by other companies, the app never shows the
 App Tracking Transparency prompt.</p>
 
 <h2>3. Information stored on your device</h2>
@@ -156,6 +159,39 @@ after that, including how those apps use your location, is covered by
 <p>The read-aloud feature uses the speech voices built into iOS to speak results out loud. It only
 produces sound. It does not listen, does not use the microphone, and records nothing.</p>
 
+<h2>8b. Analytics, crash reports and subscription analytics</h2>
+<p>Starting with version 1.1, the app uses three services from outside providers to understand how it
+is used and to fix problems: <strong>Firebase Analytics</strong> and <strong>Firebase Crashlytics</strong>
+(Google LLC), and <strong>Qonversion</strong> (subscription analytics). They act as our processors.</p>
+
+<table>
+  <tr><th>What is sent</th><th>Why</th></tr>
+  <tr><td>Screens you open, conversions completed (only the currency or unit codes, such as USD to EUR, never the amounts), features you use (for example swapping currencies, opening a chart or creating an alert), onboarding steps, opening the app from the widget, and when a paywall is shown and how a purchase or restore ended</td><td>To understand which features and plans are used and to improve the app</td></tr>
+  <tr><td>Three settings: whether you have Pro (free, subscription or lifetime), the app language and your home currency</td><td>To compare how the app is used across plans, languages and regions</td></tr>
+  <tr><td>A random app instance ID created by Firebase, and a random user ID created by Qonversion</td><td>To count users and sessions without knowing who you are</td></tr>
+  <tr><td>Your App Store transactions (product, dates, renewal, trial and refund status), which Qonversion reads from the device through Apple's StoreKit</td><td>To understand subscription renewals, trials and cancellations. Qonversion only observes; Apple still processes every purchase.</td></tr>
+  <tr><td>Crash reports: where the app crashed, the steps just before it (breadcrumbs), and device state such as the model, iOS version, free memory and disk space</td><td>To find and fix crashes</td></tr>
+  <tr><td>Performance data, such as how long the app takes to start</td><td>To keep the app fast</td></tr>
+  <tr><td>An approximate country and city, which Firebase derives from your IP address</td><td>To see in which regions the app is used</td></tr>
+</table>
+
+<p><strong>Never sent:</strong> the amounts you convert, anything you type, your name, email address or Apple
+Account, your precise or GPS location, and the advertising identifier (IDFA). This data is tied only to the random
+IDs that Firebase and Qonversion create for this install (never the IDFA), and never to your name, email address
+or Apple Account. We do not use it for tracking or advertising, combine it with data from other companies, or
+sell it.</p>
+
+<p><strong>Where it is processed.</strong> Google and Qonversion store and process this data on their servers in the
+United States and possibly other countries, which may be outside your country. See
+<a href="https://firebase.google.com/support/privacy" rel="noopener">Privacy and Security in Firebase</a>,
+<a href="https://policies.google.com/privacy" rel="noopener">Google's privacy policy</a> and
+<a href="https://qonversion.io/privacy-policy" rel="noopener">Qonversion's privacy policy</a>.</p>
+
+<p><strong>How long it is kept.</strong> Firebase Analytics keeps user-level data for the period set in our project,
+at most 14 months, after which only aggregated reports remain. Crashlytics keeps crash reports for about 90 days.
+Qonversion keeps subscription data for as long as we need it for subscription analytics. Deleting the app resets
+the Firebase app instance ID. To ask us to delete analytics data, email us (section 10).</p>
+
 <h2>9. Children</h2>
 <p>The app is a general-purpose utility and is not directed at children under 13. We do not knowingly
 collect personal information from children.</p>
@@ -163,6 +199,8 @@ collect personal information from children.</p>
 <h2>10. Deleting your data and your rights</h2>
 <p>Privacy laws such as the GDPR (Europe and the UK), Law 25 (Québec), PIPEDA (Canada) and the CCPA (California) give you the right to
 access, correct, export or delete the personal data a company holds about you.</p>
+<p>Analytics and crash data (section 8b) is tied only to random IDs for this install, not to your name, email address
+or Apple Account, and it cannot be deleted from Settings. To ask for it to be deleted, or to object to it, email us (section 13).</p>
 <p>Data on your device is under your control (see section 3). For data on our server, use
 <strong>Settings → Delete Alerts &amp; Server Data</strong> (in the Rate Alerts section). This immediately deletes your
 alerts, push registration, install credential and purchase links from our server, and a purchase record
@@ -172,11 +210,11 @@ purchase from reaching our server again: if you have Pro, the app links the purc
 next time it verifies Pro, and Apple's next notice about the purchase, such as a renewal, updates the
 purchase record. A record that no device uses is deleted 30 days after the purchase expires (section 6). You can also email us at
 <a href="mailto:currencyconverter26@outlook.com">currencyconverter26@outlook.com</a>.</p>
-<p>We do not sell or share personal information.</p>
+<p>We do not sell or share personal information. Our analytics providers (section 8b) process data only on our behalf, as our processors.</p>
 
 <h2>11. If you are in the EU, the UK or Switzerland</h2>
 <p><strong>Who is responsible.</strong> Jannatul Ferdous Laboni is the controller of the personal data
-described in sections 5 and 6. Contact:
+described in sections 5, 6 and 8b. Contact:
 <a href="mailto:currencyconverter26@outlook.com">currencyconverter26@outlook.com</a>.</p>
 
 <p><strong>Why we may process it.</strong></p>
@@ -185,10 +223,11 @@ described in sections 5 and 6. Contact:
   <li>Rate alerts, the install ID and secret, your push token and your alert settings: performance of the service you asked for (contract). We send notifications only if you allow them in iOS.</li>
   <li>Verifying and linking Pro purchases: contract, and our legitimate interest in preventing misuse of the alert limit.</li>
   <li>Limiting abuse (per-network request counts, daily per-network counts of free rate alerts and of new installs, and daily per-install counts of device registration changes and of alerts created): our legitimate interest in preventing abuse of the service.</li>
+  <li>Analytics, crash reports and subscription analytics (section 8b): our legitimate interest in understanding how the app is used, fixing crashes and improving the app. You can object at any time by emailing us.</li>
   <li>Data on your device: we do not process it.</li>
 </ul>
 
-<p><strong>How long we keep it.</strong> As described in sections 5, 6 and 10. Alerts stay until you delete them (if Pro ends, the alerts beyond the free allowance are paused, and deleted 30 days after Pro ended unless Pro is renewed; your oldest alert is kept),
+<p><strong>How long we keep it.</strong> As described in sections 5, 6, 8b and 10. Alerts stay until you delete them (if Pro ends, the alerts beyond the free allowance are paused, and deleted 30 days after Pro ended unless Pro is renewed; your oldest alert is kept),
 and a device's push token and alerts are deleted 60 days after the app last registered for notifications. A purchase record is kept
 while it is linked to a device, and an unlinked one is deleted 30 days after the purchase expires; a refund record is
 kept. Settings → Delete Alerts &amp; Server Data deletes your alerts, push registration, install credential and
@@ -197,8 +236,10 @@ record again.</p>
 
 <p><strong>Transfers outside your country.</strong> Our server runs on Cloudflare, which may process data in
 the United States and other countries. Cloudflare relies on the EU Standard Contractual Clauses and the
-EU-U.S. Data Privacy Framework, and its UK and Swiss extensions. Apple handles push notifications and
-purchases under its own privacy policy.</p>
+EU-U.S. Data Privacy Framework, and its UK and Swiss extensions. Google (Firebase Analytics and Crashlytics) and
+Qonversion process analytics, crash and subscription data in the United States and other countries (section 8b);
+Google relies on the EU-U.S. Data Privacy Framework and the Standard Contractual Clauses, and Qonversion on the
+Standard Contractual Clauses. Apple handles push notifications and purchases under its own privacy policy.</p>
 
 <p><strong>Your rights.</strong> You can ask us for access, correction, erasure, restriction or portability of your
 data, and you can object to our processing. Email us at the address above. You also have the right to complain to your local
@@ -211,7 +252,8 @@ or to the Federal Data Protection and Information Commissioner (FDPIC) in Switze
 
 <p><strong>Where your data is kept.</strong> The data described in sections 5 and 6 (install ID, push token, alerts and
 purchase records) is stored with Cloudflare, our hosting provider, and may be processed outside Québec and Canada, in
-the United States and other countries. Apple handles push notifications and purchases under its own privacy policy.</p>
+the United States and other countries. Analytics, crash and subscription data (section 8b) is processed by Google
+(Firebase) and Qonversion, also outside Québec and Canada, in the United States and other countries. Apple handles push notifications and purchases under its own privacy policy.</p>
 
 <p><strong>Your rights.</strong> You may ask to access, correct or delete the personal information we hold about you,
 or withdraw your consent. You can delete your data and withdraw your consent at any time with
